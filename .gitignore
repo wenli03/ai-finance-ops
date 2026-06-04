@@ -1,0 +1,26 @@
+﻿# Python
+__pycache__/
+*.pyc
+.env
+uploads/
+reports/
+error_logs/
+output/
+
+# Node
+frontend/node_modules/
+
+# Docker
+pgdata/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tests
+.pytest_cache/
+*.pytest_cache

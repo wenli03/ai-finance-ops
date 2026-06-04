@@ -1,0 +1,98 @@
+============================================================
+Browser Test — React SPA @ http://localhost:8000
+============================================================
+
+--- Navigate to Dashboard ---
+[PASS] Page loads (network idle)
+
+--- Layout Elements ---
+[PASS]   ProLayout visible
+[PASS]   Sidebar / menu visible
+[PASS]   Menu items visible
+
+--- Dashboard Page ---
+[PASS]   Cards visible on Dashboard
+  Screenshot: C:\workspace\pro3\browser_screenshots\react_01_dashboard.png
+
+--- Sidebar Navigation ---
+
+  Navigating to: Dashboard (仪表盘)
+  Screenshot: C:\workspace\pro3\browser_screenshots\react_02_dashboard.png
+[PASS]   Dashboard: page has content
+[PASS]   Dashboard: statistics visible
+
+  Navigating to: Invoice Management (发票)
+[PASS]   Invoice Management: click menu item
+  Screenshot: C:\workspace\pro3\browser_screenshots\react_03_invoice_management.png
+[PASS]   Invoice Management: page has content
+[PASS]   Invoice Management: table visible
+[PASS]   Invoice Management: upload button exists
+[PASS]   Invoice Management: upload modal opened
+[PASS]   Invoice Management: modal title matches
+  Screenshot: C:\workspace\pro3\browser_screenshots\react_03_invoice_upload_modal.png
+
+  Navigating to: Finance Management (财务)
+[PASS]   Finance Management: click menu item
+  Screenshot: C:\workspace\pro3\browser_screenshots\react_04_finance_management.png
+[PASS]   Finance Management: page has content
+[PASS]   Finance Management: card visible
+[PASS]   Finance Management: form visible
+[PASS]   Finance Management: upload area visible
+
+  Navigating to: Contract Management (合同)
+[PASS]   Contract Management: click menu item
+  Screenshot: C:\workspace\pro3\browser_screenshots\react_05_contract_management.png
+[PASS]   Contract Management: page has content
+[FAIL]   Contract Management: card visible
+[FAIL]   Contract Management: upload visible
+
+  Navigating to: AI Assistant (AI 助手)
+[PASS]   AI Assistant: click menu item
+  Screenshot: C:\workspace\pro3\browser_screenshots\react_06_ai_assistant.png
+[PASS]   AI Assistant: page has content
+[PASS]   AI Assistant: chat input visible
+[PASS]   AI Assistant: send button visible
+
+============================================================
+RESULTS SUMMARY
+============================================================
+[PASS] Page loads (network idle)
+[PASS]   ProLayout visible
+[PASS]   Sidebar / menu visible
+[PASS]   Menu items visible
+[PASS]   Cards visible on Dashboard
+[PASS]   Dashboard: page has content
+[PASS]   Dashboard: statistics visible
+[PASS]   Invoice Management: click menu item
+[PASS]   Invoice Management: page has content
+[PASS]   Invoice Management: table visible
+[PASS]   Invoice Management: upload button exists
+[PASS]   Invoice Management: upload modal opened
+[PASS]   Invoice Management: modal title matches
+[PASS]   Finance Management: click menu item
+[PASS]   Finance Management: page has content
+[PASS]   Finance Management: card visible
+[PASS]   Finance Management: form visible
+[PASS]   Finance Management: upload area visible
+[PASS]   Contract Management: click menu item
+[PASS]   Contract Management: page has content
+[FAIL]   Contract Management: card visible
+[FAIL]   Contract Management: upload visible
+[PASS]   AI Assistant: click menu item
+[PASS]   AI Assistant: page has content
+[PASS]   AI Assistant: chat input visible
+[PASS]   AI Assistant: send button visible
+
+----------------------------------------
+Total: 26 checks — 24 PASS, 2 FAIL
+
+--- Screenshots ---
+  react_01_dashboard.png: C:\workspace\pro3\browser_screenshots\react_01_dashboard.png
+  react_02_dashboard.png: C:\workspace\pro3\browser_screenshots\react_02_dashboard.png
+  react_03_invoice_management.png: C:\workspace\pro3\browser_screenshots\react_03_invoice_management.png
+  react_03_invoice_upload_modal.png: C:\workspace\pro3\browser_screenshots\react_03_invoice_upload_modal.png
+  react_04_finance_management.png: C:\workspace\pro3\browser_screenshots\react_04_finance_management.png
+  react_05_contract_management.png: C:\workspace\pro3\browser_screenshots\react_05_contract_management.png
+  react_06_ai_assistant.png: C:\workspace\pro3\browser_screenshots\react_06_ai_assistant.png
+
+Done.

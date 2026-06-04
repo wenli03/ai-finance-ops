@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Invoices{% endblock %}
+{% block content %}
+<h1>Invoice Management</h1>
+<div class="card">
+  <form class="upload-form" action="/api/invoice/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".pdf,.jpg,.png">
+    <input type="hidden" name="user_id" value="demo-user">
+    <button type="submit" style="padding:8px 16px;background:#1a1a2e;color:white;border:none;border-radius:4px;cursor:pointer">Upload Invoice</button>
+  </form>
+</div>
+<div class="card"><table><thead><tr><th>Filename</th><th>Status</th></tr></thead><tbody id="list"></tbody></table></div>
+<script>
+fetch('/api/invoice/?page_size=50').then(r=>r.json()).then(d=>{document.getElementById('list').innerHTML=d.items.map(i=>`<tr><td>${i.filename}</td><td>${i.status}</td></tr>`).join('')})
+</script>
+{% endblock %}

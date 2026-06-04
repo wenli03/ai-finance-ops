@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Finance{% endblock %}
+{% block content %}
+<h1>Financial Reconciliation</h1>
+<div class="card">
+  <form class="upload-form" action="/api/finance/upload-source" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".csv,.xlsx">
+    <input type="text" name="name" placeholder="Source name">
+    <select name="source_type"><option value="bank">Bank</option><option value="internal">Internal</option></select>
+    <input type="hidden" name="user_id" value="demo-user">
+    <button type="submit" style="padding:8px 16px;background:#1a1a2e;color:white;border:none;border-radius:4px;cursor:pointer">Upload</button>
+  </form>
+</div>
+{% endblock %}

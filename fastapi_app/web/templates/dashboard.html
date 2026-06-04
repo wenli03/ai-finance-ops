@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="card"><h3>Welcome to AI Finance Ops</h3><p>Automate finance and operations with AI.</p></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+  <div class="card"><h4>Invoices</h4><p>Upload, OCR, AI extraction, approval flow</p></div>
+  <div class="card"><h4>Finance</h4><p>Fuzzy matching, discrepancy detection, P&L reports</p></div>
+  <div class="card"><h4>Contracts</h4><p>AI clause extraction, risk scoring, automated routing</p></div>
+</div>
+{% endblock %}
