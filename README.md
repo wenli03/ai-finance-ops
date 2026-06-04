@@ -1,369 +1,369 @@
-ï»¿# AI Finance Operations Platform
+# AI Finance Operations Platform
 
-> AI é©±åŠ¨çš„ä¼ä¸šé‡‘èä¸è¿è¥è‡ªåŠ¨åŒ–å¹³å° â€” å…¨æ ˆå·¥ç¨‹å¸ˆ / æ¶æ„å¸ˆé¢è¯•å±•ç¤ºé¡¹ç›®
+> AI Çı¶¯µÄÆóÒµ½ğÈÚÓëÔËÓª×Ô¶¯»¯Æ½Ì¨ ¡ª È«Õ»¹¤³ÌÊ¦ / ¼Ü¹¹Ê¦ÃæÊÔÕ¹Ê¾ÏîÄ¿
 
 | Stack | Version |
 |---|---|
 | **Backend** | FastAPI + Celery + PostgreSQL 15 + Redis 7 |
 | **Frontend** | React 18 + TypeScript + Vite + Ant Design 5 |
 | **AI Engine** | SiliconFlow DeepSeek V4 Pro |
-| **OCR** | Tesseract (ä¸­è‹±åŒè¯­ç¦»çº¿) |
-| **Deploy** | Docker Compose (5 å®¹å™¨) |
+| **OCR** | Tesseract (ÖĞÓ¢Ë«ÓïÀëÏß) |
+| **Deploy** | Docker Compose (5 ÈİÆ÷) |
 
 ---
 
-## åä¸º 4+1 æ¶æ„è§†å›¾
+## »ªÎª 4+1 ¼Ü¹¹ÊÓÍ¼
 
-### 1. é€»è¾‘è§†å›¾ (Logical View)
+### 1. Âß¼­ÊÓÍ¼ (Logical View)
 
-å…­ä¸ªåˆ†å±‚æ¨¡å—ï¼Œé€šè¿‡æ¸…æ™°æ¥å£é€šä¿¡ï¼š
-
-```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚  å‰ç«¯å±‚: React SPA (Welcomeâ”‚Dashboardâ”‚Invoice  â”‚
-â”‚  â”‚Financeâ”‚Contractâ”‚Bot)                  â”‚
-â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-â”‚  API å±‚: FastAPI è·¯ç”± ( 4 æ¨¡å— Ã— 24 ç«¯ç‚¹ )     â”‚
-â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-â”‚  ä¸šåŠ¡æœåŠ¡å±‚:                                    â”‚
-â”‚  InvoiceService  çŠ¶æ€æœº (7 çŠ¶æ€)               â”‚
-â”‚  FinanceService  å¯¹è´¦ + æŠ¥è¡¨ç”Ÿæˆ               â”‚
-â”‚  ContractService åˆåŒè§£æ + å®¡æ‰¹è·¯ç”±            â”‚
-â”‚  BotService      æ„å›¾è¯†åˆ« + æ¶ˆæ¯è·¯ç”±            â”‚
-â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-â”‚  AI å¼•æ“å±‚:                                     â”‚
-â”‚  AIEngine   extract_json â”‚ classify          â”‚
-â”‚             analyze_risk â”‚ detect_intent     â”‚
-â”‚  OCREngine  Tesseract PDF / å›¾ç‰‡ â†’ æ–‡æœ¬        â”‚
-â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-â”‚  ä»»åŠ¡å±‚: Celery Worker + Celery Beat           â”‚
-â”‚  invoice_tasks / finance_tasks / notify_tasks   â”‚
-â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-â”‚  æ•°æ®å±‚: PostgreSQL 12 è¡¨ + JSONB â”‚ Redis ç¼“å­˜   â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-```
-
-### 2. è¿›ç¨‹è§†å›¾ (Process View)
-
-**å‘ç¥¨æŠ¥é”€æ—¶åºï¼š**
+Áù¸ö·Ö²ãÄ£¿é£¬Í¨¹ıÇåÎú½Ó¿ÚÍ¨ĞÅ£º
 
 ```
-User â”€â”€POST uploadâ”€â”€â†’ Web â”€â”€INSERTâ”€â”€â”€â”€â”€â†’ PostgreSQL
-                      â”‚                    (status=ocr_processing)
-                      â””â”€â”€.delay()â”€â”€â†’ Worker
-                                      â”‚
-                                      â”œâ”€â”€â†’ Tesseract OCR â”€â”€â†’ OCR Text
-                                      â”‚
-                                      â””â”€â”€â†’ DeepSeek V4 AI â”€â”€â†’ JSON Fields
-                                                               â”‚
-                                      PostgreSQL â†â”€â”€ UPDATE â”€â”€â”€â”˜
+©°©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©´
+©¦  Ç°¶Ë²ã: React SPA (Welcome©¦Dashboard©¦Invoice  ©¦
+©¦  ©¦Finance©¦Contract©¦Bot)                  ©¦
+©À©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©È
+©¦  API ²ã: FastAPI Â·ÓÉ ( 4 Ä£¿é ¡Á 24 ¶Ëµã )     ©¦
+©À©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©È
+©¦  ÒµÎñ·şÎñ²ã:                                    ©¦
+©¦  InvoiceService  ×´Ì¬»ú (7 ×´Ì¬)               ©¦
+©¦  FinanceService  ¶ÔÕË + ±¨±íÉú³É               ©¦
+©¦  ContractService ºÏÍ¬½âÎö + ÉóÅúÂ·ÓÉ            ©¦
+©¦  BotService      ÒâÍ¼Ê¶±ğ + ÏûÏ¢Â·ÓÉ            ©¦
+©À©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©È
+©¦  AI ÒıÇæ²ã:                                     ©¦
+©¦  AIEngine   extract_json ©¦ classify          ©¦
+©¦             analyze_risk ©¦ detect_intent     ©¦
+©¦  OCREngine  Tesseract PDF / Í¼Æ¬ ¡ú ÎÄ±¾        ©¦
+©À©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©È
+©¦  ÈÎÎñ²ã: Celery Worker + Celery Beat           ©¦
+©¦  invoice_tasks / finance_tasks / notify_tasks   ©¦
+©À©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©È
+©¦  Êı¾İ²ã: PostgreSQL 12 ±í + JSONB ©¦ Redis »º´æ   ©¦
+©¸©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¼
+```
+
+### 2. ½ø³ÌÊÓÍ¼ (Process View)
+
+**·¢Æ±±¨ÏúÊ±Ğò£º**
+
+```
+User ©¤©¤POST upload©¤©¤¡ú Web ©¤©¤INSERT©¤©¤©¤©¤©¤¡ú PostgreSQL
+                      ©¦                    (status=ocr_processing)
+                      ©¸©¤©¤.delay()©¤©¤¡ú Worker
+                                      ©¦
+                                      ©À©¤©¤¡ú Tesseract OCR ©¤©¤¡ú OCR Text
+                                      ©¦
+                                      ©¸©¤©¤¡ú DeepSeek V4 AI ©¤©¤¡ú JSON Fields
+                                                               ©¦
+                                      PostgreSQL ¡û©¤©¤ UPDATE ©¤©¤©¤©¼
                                       (ai_result, pending_review)
 
-User â”€â”€POST confirmâ”€â”€â†’ Web â”€â”€CREATEâ”€â”€â†’ PostgreSQL (expenses, pending_approval)
-User â”€â”€POST approveâ”€â”€â†’ Web â”€â”€UPDATEâ”€â”€â†’ PostgreSQL (status=approved)
+User ©¤©¤POST confirm©¤©¤¡ú Web ©¤©¤CREATE©¤©¤¡ú PostgreSQL (expenses, pending_approval)
+User ©¤©¤POST approve©¤©¤¡ú Web ©¤©¤UPDATE©¤©¤¡ú PostgreSQL (status=approved)
 ```
 
-**å®šæ—¶å¯¹è´¦ (Celery Beat æ¯å‘¨ä¸€ 8:00)ï¼š**
+**¶¨Ê±¶ÔÕË (Celery Beat Ã¿ÖÜÒ» 8:00)£º**
 
 ```
-Celery Beat â”€â”€â†’ Worker â”€â”€â†’ SELECT transactions â”€â”€â†’ PostgreSQL
-                             â”‚
-                             â”œâ”€â”€â†’ DeepSeek V4: fuzzy matching é€å¯¹æ¯”è¾ƒ
-                             â”‚    {match, confidence, reason}
-                             â”‚
-                             PostgreSQL â†â”€â”€ INSERT reconciliation â”€â”€â”˜
-                                             â””â”€â”€ generate_report() â†’ .xlsx
+Celery Beat ©¤©¤¡ú Worker ©¤©¤¡ú SELECT transactions ©¤©¤¡ú PostgreSQL
+                             ©¦
+                             ©À©¤©¤¡ú DeepSeek V4: fuzzy matching Öğ¶Ô±È½Ï
+                             ©¦    {match, confidence, reason}
+                             ©¦
+                             PostgreSQL ¡û©¤©¤ INSERT reconciliation ©¤©¤©¼
+                                             ©¸©¤©¤ generate_report() ¡ú .xlsx
 ```
 
-**æ ¸å¿ƒçŠ¶æ€æœºï¼š**
+**ºËĞÄ×´Ì¬»ú£º**
 
 ```
-å‘ç¥¨:  uploadingâ†’ocr_processingâ†’ai_extractingâ†’pending_reviewâ†’pending_approvalâ†’approved/rejected
-åˆåŒ:  uploadedâ†’parsingâ†’risk_analyzingâ†’auto_approved (risk<3) | pending_approval (3<=r<7) | pending_legal (r>=7)
+·¢Æ±:  uploading¡úocr_processing¡úai_extracting¡úpending_review¡úpending_approval¡úapproved/rejected
+ºÏÍ¬:  uploaded¡úparsing¡úrisk_analyzing¡úauto_approved (risk<3) | pending_approval (3<=r<7) | pending_legal (r>=7)
 ```
 
-### 3. å¼€å‘è§†å›¾ (Development View)
+### 3. ¿ª·¢ÊÓÍ¼ (Development View)
 
 ```
 pro3/
-â”œâ”€â”€ fastapi_app/                 # Python åç«¯ï¼ˆæ¨¡å—åŒ–å•ä½“ï¼‰
-â”‚   â”œâ”€â”€ main.py                  # åº”ç”¨å…¥å£ + SPA æ‰˜ç®¡
-â”‚   â”œâ”€â”€ core/                    # åŸºç¡€è®¾æ–½ (AI/OCR/DB/Security)
-â”‚   â”‚   â”œâ”€â”€ ai_engine.py         # AI è°ƒç”¨ç»Ÿä¸€å°è£… (4 æ–¹æ³•)
-â”‚   â”‚   â”œâ”€â”€ ocr_engine.py        # Tesseract OCR å°è£…
-â”‚   â”‚   â”œâ”€â”€ database.py          # SQLAlchemy å¼‚æ­¥å¼•æ“ + init_db + seed
-â”‚   â”‚   â””â”€â”€ security.py          # JWT åˆ›å»º/éªŒè¯ + bcrypt å¯†ç 
-â”‚   â”œâ”€â”€ modules/                 # 4 ä¸šåŠ¡æ¨¡å—
-â”‚   â”‚   â”œâ”€â”€ invoice/             # {models,schemas,service,routes}.py
-â”‚   â”‚   â”œâ”€â”€ finance/             # {models,service,matching,report,routes}.py
-â”‚   â”‚   â”œâ”€â”€ contract/            # {models,service,risk_analyzer,routes}.py
-â”‚   â”‚   â””â”€â”€ im_bot/              # {models,service,card_builder,routes}.py
-â”‚   â””â”€â”€ tasks/                   # Celery å¼‚æ­¥ + å®šæ—¶ä»»åŠ¡
-â”‚       â”œâ”€â”€ celery_app.py        # Celery å®ä¾‹é…ç½®
-â”‚       â”œâ”€â”€ invoice_tasks.py     # process_invoice_ocr / process_invoice_ai
-â”‚       â”œâ”€â”€ finance_tasks.py     # run_weekly_reconciliation / generate_report
-â”‚       â””â”€â”€ notify_tasks.py      # send_notification
-â”‚
-â”œâ”€â”€ frontend/                    # React 18 SPA (TypeScript)
-â”‚   â”œâ”€â”€ src/
-â”‚   â”‚   â”œâ”€â”€ App.tsx              # è·¯ç”± + å¼•å¯¼ç³»ç»Ÿ + FAB
-â”‚   â”‚   â”œâ”€â”€ index.css            # è‡ªå®šä¹‰è®¾è®¡ç³»ç»Ÿ (6 KB) â€” Anti-AI-Slop
-â”‚   â”‚   â”œâ”€â”€ api/                 # Axios å±‚ (invoice/finance/contract/bot)
-â”‚   â”‚   â”œâ”€â”€ pages/               # Welcome + Dashboard + 4 æ¨¡å— + AI Bot
-â”‚   â”‚   â”œâ”€â”€ components/          # OnboardingTourâ”‚EmptyGuideâ”‚HelpTipâ”‚PageGuideâ”‚FAB
-â”‚   â”‚   â””â”€â”€ types/               # TypeScript æ¥å£å®šä¹‰
-â”‚   â””â”€â”€ dist/                    # Vite æ„å»ºäº§ç‰©
-â”‚
-â”œâ”€â”€ docs/superpowers/
-â”‚   â”œâ”€â”€ specs/                   # æ¶æ„è®¾è®¡æ–‡æ¡£
-â”‚   â””â”€â”€ plans/                   # 31 ä»»åŠ¡å®æ–½è®¡åˆ’
-â”œâ”€â”€ tests/                       # pytest å•å…ƒ/é›†æˆæµ‹è¯•
-â”œâ”€â”€ Dockerfile + docker-compose.yml
-â””â”€â”€ browser_screenshots/         # E2E æµ‹è¯•æˆªå›¾ (30+ å¼ )
+©À©¤©¤ fastapi_app/                 # Python ºó¶Ë£¨Ä£¿é»¯µ¥Ìå£©
+©¦   ©À©¤©¤ main.py                  # Ó¦ÓÃÈë¿Ú + SPA ÍĞ¹Ü
+©¦   ©À©¤©¤ core/                    # »ù´¡ÉèÊ© (AI/OCR/DB/Security)
+©¦   ©¦   ©À©¤©¤ ai_engine.py         # AI µ÷ÓÃÍ³Ò»·â×° (4 ·½·¨)
+©¦   ©¦   ©À©¤©¤ ocr_engine.py        # Tesseract OCR ·â×°
+©¦   ©¦   ©À©¤©¤ database.py          # SQLAlchemy Òì²½ÒıÇæ + init_db + seed
+©¦   ©¦   ©¸©¤©¤ security.py          # JWT ´´½¨/ÑéÖ¤ + bcrypt ÃÜÂë
+©¦   ©À©¤©¤ modules/                 # 4 ÒµÎñÄ£¿é
+©¦   ©¦   ©À©¤©¤ invoice/             # {models,schemas,service,routes}.py
+©¦   ©¦   ©À©¤©¤ finance/             # {models,service,matching,report,routes}.py
+©¦   ©¦   ©À©¤©¤ contract/            # {models,service,risk_analyzer,routes}.py
+©¦   ©¦   ©¸©¤©¤ im_bot/              # {models,service,card_builder,routes}.py
+©¦   ©¸©¤©¤ tasks/                   # Celery Òì²½ + ¶¨Ê±ÈÎÎñ
+©¦       ©À©¤©¤ celery_app.py        # Celery ÊµÀıÅäÖÃ
+©¦       ©À©¤©¤ invoice_tasks.py     # process_invoice_ocr / process_invoice_ai
+©¦       ©À©¤©¤ finance_tasks.py     # run_weekly_reconciliation / generate_report
+©¦       ©¸©¤©¤ notify_tasks.py      # send_notification
+©¦
+©À©¤©¤ frontend/                    # React 18 SPA (TypeScript)
+©¦   ©À©¤©¤ src/
+©¦   ©¦   ©À©¤©¤ App.tsx              # Â·ÓÉ + Òıµ¼ÏµÍ³ + FAB
+©¦   ©¦   ©À©¤©¤ index.css            # ×Ô¶¨ÒåÉè¼ÆÏµÍ³ (6 KB) ¡ª Anti-AI-Slop
+©¦   ©¦   ©À©¤©¤ api/                 # Axios ²ã (invoice/finance/contract/bot)
+©¦   ©¦   ©À©¤©¤ pages/               # Welcome + Dashboard + 4 Ä£¿é + AI Bot
+©¦   ©¦   ©À©¤©¤ components/          # OnboardingTour©¦EmptyGuide©¦HelpTip©¦PageGuide©¦FAB
+©¦   ©¦   ©¸©¤©¤ types/               # TypeScript ½Ó¿Ú¶¨Òå
+©¦   ©¸©¤©¤ dist/                    # Vite ¹¹½¨²úÎï
+©¦
+©À©¤©¤ docs/superpowers/
+©¦   ©À©¤©¤ specs/                   # ¼Ü¹¹Éè¼ÆÎÄµµ
+©¦   ©¸©¤©¤ plans/                   # 31 ÈÎÎñÊµÊ©¼Æ»®
+©À©¤©¤ tests/                       # pytest µ¥Ôª/¼¯³É²âÊÔ
+©À©¤©¤ Dockerfile + docker-compose.yml
+©¸©¤©¤ browser_screenshots/         # E2E ²âÊÔ½ØÍ¼ (30+ ÕÅ)
 ```
 
-**æ¨¡å—è§£è€¦çº¦å®š**ï¼šæ¯ä¸ªä¸šåŠ¡æ¨¡å—ç»Ÿä¸€ 4 æ–‡ä»¶æ¥å£ï¼š
-- `models.py` â†’ SQLAlchemy è¡¨æ˜ å°„
-- `schemas.py` â†’ Pydantic è¯·æ±‚/å“åº”éªŒè¯
-- `service.py` â†’ çº¯ä¸šåŠ¡é€»è¾‘ï¼ˆä¸ä¾èµ– FastAPIï¼‰
-- `routes.py` â†’ REST ç«¯ç‚¹ + FastAPI ä¾èµ–æ³¨å…¥
+**Ä£¿é½âñîÔ¼¶¨**£ºÃ¿¸öÒµÎñÄ£¿éÍ³Ò» 4 ÎÄ¼ş½Ó¿Ú£º
+- `models.py` ¡ú SQLAlchemy ±íÓ³Éä
+- `schemas.py` ¡ú Pydantic ÇëÇó/ÏìÓ¦ÑéÖ¤
+- `service.py` ¡ú ´¿ÒµÎñÂß¼­£¨²»ÒÀÀµ FastAPI£©
+- `routes.py` ¡ú REST ¶Ëµã + FastAPI ÒÀÀµ×¢Èë
 
-### 4. ç‰©ç†è§†å›¾ (Physical View)
+### 4. ÎïÀíÊÓÍ¼ (Physical View)
 
 ```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Docker Network: pro3_default â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                                                                        â”‚
-â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â” â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â” â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â” â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â” â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”    â”‚
-â”‚  â”‚   web    â”‚ â”‚  worker  â”‚ â”‚   beat   â”‚ â”‚ postgres â”‚ â”‚  redis   â”‚    â”‚
-â”‚  â”‚ :8000    â”‚ â”‚  Celery  â”‚ â”‚  Celery  â”‚ â”‚   :5432  â”‚ â”‚  :6379   â”‚    â”‚
-â”‚  â”‚ FastAPI  â”‚ â”‚  Worker  â”‚ â”‚  Beat    â”‚ â”‚  Volume  â”‚ â”‚  Cache   â”‚    â”‚
-â”‚  â”‚ +React   â”‚ â”‚  å¼‚æ­¥OCR  â”‚ â”‚  å®šæ—¶è°ƒåº¦ â”‚ â”‚ pgdata   â”‚ â”‚  Broker  â”‚    â”‚
-â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜ â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜ â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜ â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜ â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜    â”‚
-â”‚       â”‚            â”‚            â”‚            â”‚            â”‚             â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-        â”‚                                                               
-  å¤–éƒ¨: SiliconFlow API (api.siliconflow.cn/v1) â† DeepSeek V4 æ¨ç†
+©°©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤ Docker Network: pro3_default ©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©´
+©¦                                                                        ©¦
+©¦  ©°©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©´ ©°©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©´ ©°©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©´ ©°©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©´ ©°©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©´    ©¦
+©¦  ©¦   web    ©¦ ©¦  worker  ©¦ ©¦   beat   ©¦ ©¦ postgres ©¦ ©¦  redis   ©¦    ©¦
+©¦  ©¦ :8000    ©¦ ©¦  Celery  ©¦ ©¦  Celery  ©¦ ©¦   :5432  ©¦ ©¦  :6379   ©¦    ©¦
+©¦  ©¦ FastAPI  ©¦ ©¦  Worker  ©¦ ©¦  Beat    ©¦ ©¦  Volume  ©¦ ©¦  Cache   ©¦    ©¦
+©¦  ©¦ +React   ©¦ ©¦  Òì²½OCR  ©¦ ©¦  ¶¨Ê±µ÷¶È ©¦ ©¦ pgdata   ©¦ ©¦  Broker  ©¦    ©¦
+©¦  ©¸©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¼ ©¸©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¼ ©¸©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¼ ©¸©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¼ ©¸©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¼    ©¦
+©¦       ©¦            ©¦            ©¦            ©¦            ©¦             ©¦
+©¸©¤©¤©¤©¤©¤©¤©¤©à©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©à©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©à©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©à©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©à©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¼
+        ©¦                                                               
+  Íâ²¿: SiliconFlow API (api.siliconflow.cn/v1) ¡û DeepSeek V4 ÍÆÀí
 ```
 
-| å®¹å™¨ | CPU/Mem | èŒè´£ |
+| ÈİÆ÷ | CPU/Mem | Ö°Ôğ |
 |---|---|---|
-| web | 0.5æ ¸/256MB | å¤„ç† HTTP è¯·æ±‚ + æ‰˜ç®¡ React SPA |
-| worker | 1æ ¸/512MB | å¼‚æ­¥ï¼šOCR â†’ AI æå– â†’ å¯¹è´¦ â†’ é€šçŸ¥ |
-| beat | 0.25æ ¸/128MB | å®šæ—¶è§¦å‘ï¼šæ¯å‘¨ä¸€å¯¹è´¦ + æŠ¥è¡¨ |
-| postgres | 1æ ¸/512MB | 12 è¡¨æŒä¹…åŒ– + JSONB åŠç»“æ„åŒ–å­˜å‚¨ |
-| redis | 0.25æ ¸/128MB | Celery æ¶ˆæ¯ä»£ç† + ä»»åŠ¡ç»“æœç¼“å­˜ |
+| web | 0.5ºË/256MB | ´¦Àí HTTP ÇëÇó + ÍĞ¹Ü React SPA |
+| worker | 1ºË/512MB | Òì²½£ºOCR ¡ú AI ÌáÈ¡ ¡ú ¶ÔÕË ¡ú Í¨Öª |
+| beat | 0.25ºË/128MB | ¶¨Ê±´¥·¢£ºÃ¿ÖÜÒ»¶ÔÕË + ±¨±í |
+| postgres | 1ºË/512MB | 12 ±í³Ö¾Ã»¯ + JSONB °ë½á¹¹»¯´æ´¢ |
+| redis | 0.25ºË/128MB | Celery ÏûÏ¢´úÀí + ÈÎÎñ½á¹û»º´æ |
 
-### 5. åœºæ™¯è§†å›¾ (Scenarios / Use Cases)
+### 5. ³¡¾°ÊÓÍ¼ (Scenarios / Use Cases)
 
 ```
-                             â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-                    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”¤  UC1: å‘ç¥¨æŠ¥é”€    â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”
-                    â”‚        â”‚  PDFä¸Šä¼ â†’OCRâ†’AIæå–  â”‚        â”‚
-                    â”‚        â”‚  â†’äººå·¥å¤æ ¸â†’å®¡æ‰¹é€šè¿‡ â”‚        â”‚
-                    â”‚        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜        â”‚
-                    â”‚                                    â”‚
-                    â”‚        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”        â”‚
-                    â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”¤  UC2: è´¢åŠ¡å¯¹è´¦    â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”¤
-         â”Œâ”€â”€â”€â”€â”€â”   â”‚        â”‚  CSVå¯¼å…¥â†’AIåŒ¹é…    â”‚        â”‚   â”Œâ”€â”€â”€â”€â”€â”€â”
-         â”‚ ç”¨æˆ· â”‚â”€â”€â”€â”¤        â”‚  â†’å·®å¼‚æŠ¥å‘Šâ†’P&Lå¯¼å‡º â”‚        â”œâ”€â”€â”€â”‚ å®šæ—¶å™¨â”‚
-         â””â”€â”€â”€â”€â”€â”˜   â”‚        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜        â”‚   â””â”€â”€â”€â”€â”€â”€â”˜
-                    â”‚                                    â”‚
-                    â”‚        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”        â”‚
-                    â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”¤  UC3: åˆåŒå®¡æ‰¹    â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”¤
-                    â”‚        â”‚  ä¸Šä¼ â†’AIæå–â†’é£é™©è¯„åˆ† â”‚      â”‚
-                    â”‚        â”‚  â†’è‡ªåŠ¨è·¯ç”±å®¡æ‰¹      â”‚        â”‚
-                    â”‚        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜        â”‚
-                    â”‚                                    â”‚
-                    â”‚        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”        â”‚
-                    â””â”€â”€â”€â”€â”€â”€â”€â”€â”¤  UC4: AI åŠ©æ‰‹    â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                             â”‚  æ„å›¾è¯†åˆ«â†’ä¸šåŠ¡æŸ¥è¯¢â”‚
-                             â”‚  â†’å¡ç‰‡å›å¤+é€šçŸ¥  â”‚
-                             â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                             ©°©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©´
+                    ©°©¤©¤©¤©¤©¤©¤©¤©¤©È  UC1: ·¢Æ±±¨Ïú    ©À©¤©¤©¤©¤©¤©¤©¤©¤©´
+                    ©¦        ©¦  PDFÉÏ´«¡úOCR¡úAIÌáÈ¡  ©¦        ©¦
+                    ©¦        ©¦  ¡úÈË¹¤¸´ºË¡úÉóÅúÍ¨¹ı ©¦        ©¦
+                    ©¦        ©¸©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¼        ©¦
+                    ©¦                                    ©¦
+                    ©¦        ©°©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©´        ©¦
+                    ©À©¤©¤©¤©¤©¤©¤©¤©¤©È  UC2: ²ÆÎñ¶ÔÕË    ©À©¤©¤©¤©¤©¤©¤©¤©¤©È
+         ©°©¤©¤©¤©¤©¤©´   ©¦        ©¦  CSVµ¼Èë¡úAIÆ¥Åä    ©¦        ©¦   ©°©¤©¤©¤©¤©¤©¤©´
+         ©¦ ÓÃ»§ ©¦©¤©¤©¤©È        ©¦  ¡ú²îÒì±¨¸æ¡úP&Lµ¼³ö ©¦        ©À©¤©¤©¤©¦ ¶¨Ê±Æ÷©¦
+         ©¸©¤©¤©¤©¤©¤©¼   ©¦        ©¸©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¼        ©¦   ©¸©¤©¤©¤©¤©¤©¤©¼
+                    ©¦                                    ©¦
+                    ©¦        ©°©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©´        ©¦
+                    ©À©¤©¤©¤©¤©¤©¤©¤©¤©È  UC3: ºÏÍ¬ÉóÅú    ©À©¤©¤©¤©¤©¤©¤©¤©¤©È
+                    ©¦        ©¦  ÉÏ´«¡úAIÌáÈ¡¡ú·çÏÕÆÀ·Ö ©¦      ©¦
+                    ©¦        ©¦  ¡ú×Ô¶¯Â·ÓÉÉóÅú      ©¦        ©¦
+                    ©¦        ©¸©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¼        ©¦
+                    ©¦                                    ©¦
+                    ©¦        ©°©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©´        ©¦
+                    ©¸©¤©¤©¤©¤©¤©¤©¤©¤©È  UC4: AI ÖúÊÖ    ©À©¤©¤©¤©¤©¤©¤©¤©¤©¼
+                             ©¦  ÒâÍ¼Ê¶±ğ¡úÒµÎñ²éÑ¯©¦
+                             ©¦  ¡ú¿¨Æ¬»Ø¸´+Í¨Öª  ©¦
+                             ©¸©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¼
 ```
 
 ---
 
-## ç”¨æˆ·æ“ä½œæ¼”ç¤º
+## ÓÃ»§²Ù×÷ÑİÊ¾
 
-### 1. Welcome è½åœ°é¡µ
+### 1. Welcome ÂäµØÒ³
 
 ![Welcome](browser_screenshots/user_journey/01_welcome_page.png)
 
-é¦–æ¬¡è®¿é—® `/` å±•ç¤ºå¹³å°æ¦‚è§ˆï¼šå››å¤§æ ¸å¿ƒæ¨¡å— + "å¼€å§‹ä½¿ç”¨"å¼•å¯¼
+Ê×´Î·ÃÎÊ `/` Õ¹Ê¾Æ½Ì¨¸ÅÀÀ£ºËÄ´óºËĞÄÄ£¿é + "¿ªÊ¼Ê¹ÓÃ"Òıµ¼
 
-### 2. Dashboard ä»ªè¡¨ç›˜
+### 2. Dashboard ÒÇ±íÅÌ
 
 ![Dashboard](browser_screenshots/user_journey/02_dashboard.png)
 
-ç»Ÿè®¡æ¦‚è§ˆ + 5 æ­¥å¯¼è§ˆ Tour è‡ªåŠ¨è§¦å‘
+Í³¼Æ¸ÅÀÀ + 5 ²½µ¼ÀÀ Tour ×Ô¶¯´¥·¢
 
-### 3. å‘ç¥¨æŠ¥é”€ - ä¸Šä¼ 
+### 3. ·¢Æ±±¨Ïú - ÉÏ´«
 
 ![Invoice Upload](browser_screenshots/user_journey/03_invoice_upload_result.png)
 
-ä¸Šä¼ å‘ç¥¨æ–‡ä»¶ â†’ Tesseract OCR â†’ DeepSeek V4 æå– â†’ è¿”å›ç»“æœ
+ÉÏ´«·¢Æ±ÎÄ¼ş ¡ú Tesseract OCR ¡ú DeepSeek V4 ÌáÈ¡ ¡ú ·µ»Ø½á¹û
 
-### 4. å‘ç¥¨åˆ—è¡¨
+### 4. ·¢Æ±ÁĞ±í
 
 ![Invoice List](browser_screenshots/user_journey/04_invoice_list.png)
 
-å®¡æ‰¹é€šè¿‡åçš„å‘ç¥¨åˆ—è¡¨ â€” å«ç©ºçŠ¶æ€ EmptyGuide å¼•å¯¼
+ÉóÅúÍ¨¹ıºóµÄ·¢Æ±ÁĞ±í ¡ª º¬¿Õ×´Ì¬ EmptyGuide Òıµ¼
 
-### 5. åˆåŒå®¡æ‰¹ - AI é£é™©åˆ†æ
+### 5. ºÏÍ¬ÉóÅú - AI ·çÏÕ·ÖÎö
 
 ![Contract Risk](browser_screenshots/user_journey/05_contract_risk_results.png)
 
-ä¸Šä¼ æœåŠ¡åè®® â†’ AI æå– 9 ç±»æ¡æ¬¾ â†’ é£é™©è¯„åˆ† â†’ è‡ªåŠ¨è·¯ç”± pending_legal
+ÉÏ´«·şÎñĞ­Òé ¡ú AI ÌáÈ¡ 9 ÀàÌõ¿î ¡ú ·çÏÕÆÀ·Ö ¡ú ×Ô¶¯Â·ÓÉ pending_legal
 
-### 6. AI åŠ©æ‰‹å¯¹è¯
+### 6. AI ÖúÊÖ¶Ô»°
 
 ![AI Bot](browser_screenshots/user_journey/06_ai_bot_response.png)
 
-"æŸ¥è¯¢å‘ç¥¨çŠ¶æ€" â†’ æ„å›¾è¯†åˆ« query_invoice â†’ è¿”å›å¡ç‰‡
+"²éÑ¯·¢Æ±×´Ì¬" ¡ú ÒâÍ¼Ê¶±ğ query_invoice ¡ú ·µ»Ø¿¨Æ¬
 
 ---
 
-## å‰ç«¯è®¾è®¡ç³»ç»Ÿ
+## Ç°¶ËÉè¼ÆÏµÍ³
 
-### Anti-AI-Slop è§„åˆ™
+### Anti-AI-Slop ¹æÔò
 
-| ç»´åº¦ | AI é»˜è®¤ | æœ¬å¹³å° |
+| Î¬¶È | AI Ä¬ÈÏ | ±¾Æ½Ì¨ |
 |---|---|---|
-| é¢œè‰² | purple/indigo æ¸å˜ | å•è‰²è“è‰²æ·±åº¦ (5+ shades) + warm gray |
-| åœ†è§’ | ç»Ÿä¸€ 8px | æŒ‰é’®8px / è¾“å…¥4px / è¡¨æ ¼0px / å¾½ç« pill |
-| å­—ä½“ | Inter | ç³»ç»Ÿå­—ä½“æ ˆ + Georgia è¡¬çº¿æ ‡é¢˜ |
-| å¸ƒå±€ | å±…ä¸­å¯¹ç§° | ä¸å¯¹ç§°ç½‘æ ¼ (60/40)ã€è‰²å—åˆ†åŒºã€æ··åˆå¡ç‰‡ |
-| è¾“å…¥æ¡† | è“è‰²å¯¹ç„¦ç¯ | åº•éƒ¨è¾¹æ¡†åŠ¨ç”»æ›¿ä»£ |
+| ÑÕÉ« | purple/indigo ½¥±ä | µ¥É«À¶É«Éî¶È (5+ shades) + warm gray |
+| Ô²½Ç | Í³Ò» 8px | °´Å¥8px / ÊäÈë4px / ±í¸ñ0px / »ÕÕÂpill |
+| ×ÖÌå | Inter | ÏµÍ³×ÖÌåÕ» + Georgia ³ÄÏß±êÌâ |
+| ²¼¾Ö | ¾ÓÖĞ¶Ô³Æ | ²»¶Ô³ÆÍø¸ñ (60/40)¡¢É«¿é·ÖÇø¡¢»ìºÏ¿¨Æ¬ |
+| ÊäÈë¿ò | À¶É«¶Ô½¹»· | µ×²¿±ß¿ò¶¯»­Ìæ´ú |
 
-### ç”¨æˆ·å¼•å¯¼ä½“ç³» (6 ç»„ä»¶)
+### ÓÃ»§Òıµ¼ÌåÏµ (6 ×é¼ş)
 
-| ç»„ä»¶ | è§¦å‘ | ä½œç”¨ |
+| ×é¼ş | ´¥·¢ | ×÷ÓÃ |
 |---|---|---|
-| **OnboardingTour** | é¦–æ¬¡è®¿é—®è‡ªåŠ¨å¼¹å‡º | 5 æ­¥å¯¼è§ˆ (ä»ªè¡¨ç›˜â†’å‘ç¥¨â†’è´¢åŠ¡â†’åˆåŒâ†’AI) |
-| **PageGuide** | æ¯é¡µé¡¶éƒ¨å¯æŠ˜å  | "å¦‚ä½•ä½¿ç”¨æ­¤é¡µé¢" + æ“ä½œæ­¥éª¤ |
-| **EmptyGuide** | æ•°æ®åˆ—è¡¨ä¸ºç©ºæ—¶ | "æš‚æ— æ•°æ®" + "å¿«é€Ÿå¼€å§‹" æŒ‰é’® |
-| **HelpTip** | é¼ æ ‡æ‚¬åœ ? å›¾æ ‡ | å…·ä½“åŠŸèƒ½è¯´æ˜æ–‡å­— |
-| **FAB** | å³ä¸‹è§’å¸¸é©» | ä¸Šä¼ å‘ç¥¨ / å¯¹è´¦ / åˆåŒ / é—® AI å¿«æ·å…¥å£ |
-| **Welcome** | é¦–é¡µ `/` | å¹³å°ä»‹ç» + 4 æ¨¡å—å±•ç¤º + CTA |
+| **OnboardingTour** | Ê×´Î·ÃÎÊ×Ô¶¯µ¯³ö | 5 ²½µ¼ÀÀ (ÒÇ±íÅÌ¡ú·¢Æ±¡ú²ÆÎñ¡úºÏÍ¬¡úAI) |
+| **PageGuide** | Ã¿Ò³¶¥²¿¿ÉÕÛµş | "ÈçºÎÊ¹ÓÃ´ËÒ³Ãæ" + ²Ù×÷²½Öè |
+| **EmptyGuide** | Êı¾İÁĞ±íÎª¿ÕÊ± | "ÔİÎŞÊı¾İ" + "¿ìËÙ¿ªÊ¼" °´Å¥ |
+| **HelpTip** | Êó±êĞüÍ£ ? Í¼±ê | ¾ßÌå¹¦ÄÜËµÃ÷ÎÄ×Ö |
+| **FAB** | ÓÒÏÂ½Ç³£×¤ | ÉÏ´«·¢Æ± / ¶ÔÕË / ºÏÍ¬ / ÎÊ AI ¿ì½İÈë¿Ú |
+| **Welcome** | Ê×Ò³ `/` | Æ½Ì¨½éÉÜ + 4 Ä£¿éÕ¹Ê¾ + CTA |
 
 ---
 
-## æŠ€æœ¯å†³ç­–è®°å½•
+## ¼¼Êõ¾ö²ß¼ÇÂ¼
 
-| å†³ç­– | é€‰æ‹© | æ›¿ä»£æ–¹æ¡ˆ | ç†ç”± |
+| ¾ö²ß | Ñ¡Ôñ | Ìæ´ú·½°¸ | ÀíÓÉ |
 |---|---|---|---|
-| Web æ¡†æ¶ | FastAPI | Flask / Django | å¼‚æ­¥åŸç”Ÿã€è‡ªåŠ¨ OpenAPI/Swaggerã€Pydantic ç±»å‹å®‰å…¨ |
-| AI å¼•æ“ | SiliconFlow DeepSeek V4 | Claude / GPT-4 | å¤ç”¨ç°æœ‰ API Keyï¼Œé›¶é¢å¤–æˆæœ¬ï¼Œä¸­æ–‡åœºæ™¯ä¼˜åŒ– |
-| OCR æ–¹æ¡ˆ | Tesseract æœ¬åœ°ç¦»çº¿ | PaddleOCR / ç™¾åº¦ API | Docker å†…ç½®ã€é›¶è¾¹é™…æˆæœ¬ã€ä¸­è‹±åŒè¯­ |
-| å‰ç«¯ | React 18 + Vite + Ant Design 5 | Vue / Next.js | ä¼ä¸šç»„ä»¶åº“ä¸°å¯Œã€Vite æ„å»ºå¿«ã€ä¸­æ–‡ locale å†…ç½® |
-| éƒ¨ç½² | Docker Compose (5å®¹å™¨) | K8s | MVP é˜¶æ®µå•æœºå³å¯ã€æœ¬åœ°ä¸€é”®å¯åŠ¨ã€ç¼–æ’æ¸…æ™° |
-| æ¶æ„ | æ¨¡å—åŒ–å•ä½“ | å¾®æœåŠ¡ | æ¨¡å—é€šè¿‡ service å±‚è§£è€¦ï¼Œå¯ç‹¬ç«‹æ‹†åˆ†ä¸ºå¾®æœåŠ¡ |
+| Web ¿ò¼Ü | FastAPI | Flask / Django | Òì²½Ô­Éú¡¢×Ô¶¯ OpenAPI/Swagger¡¢Pydantic ÀàĞÍ°²È« |
+| AI ÒıÇæ | SiliconFlow DeepSeek V4 | Claude / GPT-4 | ¸´ÓÃÏÖÓĞ API Key£¬Áã¶îÍâ³É±¾£¬ÖĞÎÄ³¡¾°ÓÅ»¯ |
+| OCR ·½°¸ | Tesseract ±¾µØÀëÏß | PaddleOCR / °Ù¶È API | Docker ÄÚÖÃ¡¢Áã±ß¼Ê³É±¾¡¢ÖĞÓ¢Ë«Óï |
+| Ç°¶Ë | React 18 + Vite + Ant Design 5 | Vue / Next.js | ÆóÒµ×é¼ş¿â·á¸»¡¢Vite ¹¹½¨¿ì¡¢ÖĞÎÄ locale ÄÚÖÃ |
+| ²¿Êğ | Docker Compose (5ÈİÆ÷) | K8s | MVP ½×¶Îµ¥»ú¼´¿É¡¢±¾µØÒ»¼üÆô¶¯¡¢±àÅÅÇåÎú |
+| ¼Ü¹¹ | Ä£¿é»¯µ¥Ìå | Î¢·şÎñ | Ä£¿éÍ¨¹ı service ²ã½âñî£¬¿É¶ÀÁ¢²ğ·ÖÎªÎ¢·şÎñ |
 
-## è‡ªæµ‹ä¿®å¤è®°å½• (12 issues)
+## ×Ô²âĞŞ¸´¼ÇÂ¼ (12 issues)
 
-1. Docker `POSTGRES_HOST=localhost` â†’ `postgres` (compose DNS)
-2. `init_db()` æœªå¯¼å…¥æ‰€æœ‰æ¨¡å‹ â†’ é¢„å¯¼å…¥ + è‡ªåŠ¨æ’­ç§ demo user
-3. `passlib`/`bcrypt` 5.x å†²çª â†’ ç›´æ¥ä½¿ç”¨ `bcrypt` åŸç”Ÿ API
-4. invoice upload ç¼ºå¤± Celery OCR è§¦å‘ â†’ æ·»åŠ  `.delay()` è°ƒç”¨
-5. invoice/contract approve çš„ Form+JSON body å†²çª â†’ çº¯ JSON API
-6. contract upload ä¸æ”¯æŒ `.txt` â†’ æ·»åŠ çº¯æ–‡æœ¬è¯»å–åˆ†æ”¯
-7. contract å“åº”ç¼ºå¤± `risk_score` â†’ è¡¥å……è¿”å›å­—æ®µ
-8. finance CSV æ—¥æœŸç±»å‹é”™è¯¯ â†’ `_parse_date()` å¤šæ ¼å¼é€‚é…
-9. Pydantic `class Config` å¼ƒç”¨ â†’ `model_config = ConfigDict`
-10. Bot body è§£æå¤±è´¥ â†’ `Body(embed=True)`
-11. å‰ç«¯ AI å‘³é“ â†’ åˆ›å»º frontend-pro skill + é‡æ„ CSS 6KB
-12. ç¼ºå°‘ç”¨æˆ·å¼•å¯¼ â†’ 6 ç»„ä»¶å¼•å¯¼ä½“ç³»
+1. Docker `POSTGRES_HOST=localhost` ¡ú `postgres` (compose DNS)
+2. `init_db()` Î´µ¼ÈëËùÓĞÄ£ĞÍ ¡ú Ô¤µ¼Èë + ×Ô¶¯²¥ÖÖ demo user
+3. `passlib`/`bcrypt` 5.x ³åÍ» ¡ú Ö±½ÓÊ¹ÓÃ `bcrypt` Ô­Éú API
+4. invoice upload È±Ê§ Celery OCR ´¥·¢ ¡ú Ìí¼Ó `.delay()` µ÷ÓÃ
+5. invoice/contract approve µÄ Form+JSON body ³åÍ» ¡ú ´¿ JSON API
+6. contract upload ²»Ö§³Ö `.txt` ¡ú Ìí¼Ó´¿ÎÄ±¾¶ÁÈ¡·ÖÖ§
+7. contract ÏìÓ¦È±Ê§ `risk_score` ¡ú ²¹³ä·µ»Ø×Ö¶Î
+8. finance CSV ÈÕÆÚÀàĞÍ´íÎó ¡ú `_parse_date()` ¶à¸ñÊ½ÊÊÅä
+9. Pydantic `class Config` ÆúÓÃ ¡ú `model_config = ConfigDict`
+10. Bot body ½âÎöÊ§°Ü ¡ú `Body(embed=True)`
+11. Ç°¶Ë AI Î¶µÀ ¡ú ´´½¨ frontend-pro skill + ÖØ¹¹ CSS 6KB
+12. È±ÉÙÓÃ»§Òıµ¼ ¡ú 6 ×é¼şÒıµ¼ÌåÏµ
 
-## E2E æµ‹è¯•
+## E2E ²âÊÔ
 
-| ç±»å‹ | é€šè¿‡ç‡ | å·¥å…· |
+| ÀàĞÍ | Í¨¹ıÂÊ | ¹¤¾ß |
 |---|---|---|
-| å•å…ƒæµ‹è¯• | 4/4 | pytest |
-| API ç«¯ç‚¹ | 24/24 | httpx |
-| æµè§ˆå™¨ E2E | 26/26 | Playwright |
-| ç”¨æˆ·æ¨¡æ‹Ÿ | 6/6 æˆªå›¾ | Playwright |
+| µ¥Ôª²âÊÔ | 4/4 | pytest |
+| API ¶Ëµã | 24/24 | httpx |
+| ä¯ÀÀÆ÷ E2E | 26/26 | Playwright |
+| ÓÃ»§Ä£Äâ | 6/6 ½ØÍ¼ | Playwright |
 
 ---
 
-## æ¼”ç¤ºæ–¹å¼
+## ÑİÊ¾·½Ê½
 
-### æ¨èï¼šæœ¬åœ°ä¸€é”®å¯åŠ¨ï¼ˆ30 ç§’ï¼‰
+### ÍÆ¼ö£º±¾µØÒ»¼üÆô¶¯£¨30 Ãë£©
 
-é¢è¯•å®˜å¯ç›´æ¥åœ¨æœ¬åœ°ä½“éªŒå®Œæ•´å¹³å°ï¼š
+ÃæÊÔ¹Ù¿ÉÖ±½ÓÔÚ±¾µØÌåÑéÍêÕûÆ½Ì¨£º
 
 ```bash
-git clone <repo-url> && cd pro3
-cp .env.example .env          # ç¼–è¾‘å¡«å…¥ SILICONFLOW_API_KEY
-docker compose up -d           # å¯åŠ¨ 5 å®¹å™¨
+git clone https://github.com/wenli03/ai-finance-ops.git && cd pro3
+cp .env.example .env          # ±à¼­ÌîÈë SILICONFLOW_API_KEY
+docker compose up -d           # Æô¶¯ 5 ÈİÆ÷
 docker compose exec web python -m fastapi_app.cli init-db
-start http://localhost:8000    # æµè§ˆå™¨æ‰“å¼€
+start http://localhost:8000    # ä¯ÀÀÆ÷´ò¿ª
 ```
 
-å¯åŠ¨åç«‹å³çœ‹åˆ° **Welcome è½åœ°é¡µ** â†’ ç‚¹å‡»"å¼€å§‹ä½¿ç”¨" â†’ **Onboarding Tour 5 æ­¥å¯¼è§ˆ** â†’ å®Œæ•´æ“ä½œæ‰€æœ‰æ¨¡å—ã€‚
+Æô¶¯ºóÁ¢¼´¿´µ½ **Welcome ÂäµØÒ³** ¡ú µã»÷"¿ªÊ¼Ê¹ÓÃ" ¡ú **Onboarding Tour 5 ²½µ¼ÀÀ** ¡ú ÍêÕû²Ù×÷ËùÓĞÄ£¿é¡£
 
-### å¤‡é€‰ï¼šæŸ¥çœ‹æ“ä½œæˆªå›¾
+### ±¸Ñ¡£º²é¿´²Ù×÷½ØÍ¼
 
-æ¨¡æ‹Ÿç”¨æˆ·å®Œæ•´æ“ä½œæµç¨‹çš„æˆªå›¾ï¼Œå±•ç¤ºå¹³å°ä»ç™»å½•åˆ°å®¡æ‰¹çš„å…¨é“¾è·¯ï¼š
+Ä£ÄâÓÃ»§ÍêÕû²Ù×÷Á÷³ÌµÄ½ØÍ¼£¬Õ¹Ê¾Æ½Ì¨´ÓµÇÂ¼µ½ÉóÅúµÄÈ«Á´Â·£º
 
-| # | åœºæ™¯ | æˆªå›¾ |
+| # | ³¡¾° | ½ØÍ¼ |
 |---|---|---|
-| 1 | Welcome è½åœ°é¡µ | `browser_screenshots/user_journey/01_welcome_page.png` |
-| 2 | Dashboard + Tour å¯¼è§ˆ | `browser_screenshots/user_journey/02_dashboard.png` |
-| 3 | å‘ç¥¨ä¸Šä¼ ç»“æœ | `browser_screenshots/user_journey/03_invoice_upload_result.png` |
-| 4 | å‘ç¥¨åˆ—è¡¨ï¼ˆå®¡æ‰¹åï¼‰ | `browser_screenshots/user_journey/04_invoice_list.png` |
-| 5 | åˆåŒ AI é£é™©åˆ†æ | `browser_screenshots/user_journey/05_contract_risk_results.png` |
-| 6 | AI åŠ©æ‰‹å¯¹è¯ | `browser_screenshots/user_journey/06_ai_bot_response.png` |
+| 1 | Welcome ÂäµØÒ³ | `browser_screenshots/user_journey/01_welcome_page.png` |
+| 2 | Dashboard + Tour µ¼ÀÀ | `browser_screenshots/user_journey/02_dashboard.png` |
+| 3 | ·¢Æ±ÉÏ´«½á¹û | `browser_screenshots/user_journey/03_invoice_upload_result.png` |
+| 4 | ·¢Æ±ÁĞ±í£¨ÉóÅúºó£© | `browser_screenshots/user_journey/04_invoice_list.png` |
+| 5 | ºÏÍ¬ AI ·çÏÕ·ÖÎö | `browser_screenshots/user_journey/05_contract_risk_results.png` |
+| 6 | AI ÖúÊÖ¶Ô»° | `browser_screenshots/user_journey/06_ai_bot_response.png` |
 
-> å…¨éƒ¨æˆªå›¾ç”± Playwright è‡ªåŠ¨åŒ–æŠ“å–ï¼Œåæ˜ çœŸå®ç”¨æˆ·æ“ä½œç»“æœã€‚
+> È«²¿½ØÍ¼ÓÉ Playwright ×Ô¶¯»¯×¥È¡£¬·´Ó³ÕæÊµÓÃ»§²Ù×÷½á¹û¡£
 
-### è¿è¡Œè‡ªåŠ¨åŒ–æµ‹è¯•
-
-```bash
-pytest tests/ -v                    # å•å…ƒæµ‹è¯• 4/4
-python tests/browser_test.py        # Playwright E2E 26/26 é€šè¿‡
-
-## å¯åŠ¨
+### ÔËĞĞ×Ô¶¯»¯²âÊÔ
 
 ```bash
-# 1. é…ç½® API Key
+pytest tests/ -v                    # µ¥Ôª²âÊÔ 4/4
+python tests/browser_test.py        # Playwright E2E 26/26 Í¨¹ı
+
+## Æô¶¯
+
+```bash
+# 1. ÅäÖÃ API Key
 echo "SILICONFLOW_API_KEY=sk-your-key" > .env
 
-# 2. å¯åŠ¨å…¨éƒ¨æœåŠ¡
+# 2. Æô¶¯È«²¿·şÎñ
 docker compose up -d
 
-# 3. åˆå§‹åŒ–æ•°æ®åº“ (å« demo ç”¨æˆ·)
+# 3. ³õÊ¼»¯Êı¾İ¿â (º¬ demo ÓÃ»§)
 docker compose exec web python -m fastapi_app.cli init-db
 
-# 4. è®¿é—® http://localhost:8000/
+# 4. ·ÃÎÊ http://localhost:8000/
 ```
 
-## æŠ€æœ¯æ ˆæ€»è§ˆ
+## ¼¼ÊõÕ»×ÜÀÀ
 
-| åˆ†ç±» | æŠ€æœ¯ |
+| ·ÖÀà | ¼¼Êõ |
 |---|---|
-| è¯­è¨€ | Python 3.12 + TypeScript |
-| åç«¯æ¡†æ¶ | FastAPI + Uvicorn |
-| AI æ¨ç† | SiliconFlow OpenRouter (DeepSeek V4) |
+| ÓïÑÔ | Python 3.12 + TypeScript |
+| ºó¶Ë¿ò¼Ü | FastAPI + Uvicorn |
+| AI ÍÆÀí | SiliconFlow OpenRouter (DeepSeek V4) |
 | OCR | Tesseract (chi_sim + eng) |
-| æ•°æ®åº“ | PostgreSQL 15 + JSONB |
+| Êı¾İ¿â | PostgreSQL 15 + JSONB |
 | ORM | SQLAlchemy 2.0 (async) |
-| ä»»åŠ¡é˜Ÿåˆ— | Celery + Redis |
-| å‰ç«¯æ¡†æ¶ | React 18 + Vite |
-| UI ç»„ä»¶åº“ | Ant Design 5 (æ·±åº¦å®šåˆ¶) |
-| å®¹å™¨åŒ– | Docker Compose (5 å®¹å™¨) |
-| æµ‹è¯• | pytest + httpx + Playwright |
+| ÈÎÎñ¶ÓÁĞ | Celery + Redis |
+| Ç°¶Ë¿ò¼Ü | React 18 + Vite |
+| UI ×é¼ş¿â | Ant Design 5 (Éî¶È¶¨ÖÆ) |
+| ÈİÆ÷»¯ | Docker Compose (5 ÈİÆ÷) |
+| ²âÊÔ | pytest + httpx + Playwright |
 
-## å¼€å‘è¿‡ç¨‹
+## ¿ª·¢¹ı³Ì
 
 ```
-éœ€æ±‚å‘ç° â†’ Brainstorming (4è½®) â†’ æ¶æ„è®¾è®¡æ–‡æ¡£ â†’ å®æ–½è®¡åˆ’ (31 tasks)
-    â†’ Subagent é©±åŠ¨å¼€å‘ (5 é˜¶æ®µ) â†’ è‡ªæµ‹ä¿®å¤ (12 bugs)
-    â†’ å‰ç«¯ React é‡æ„ â†’ Anti-AI-Slop è®¾è®¡ â†’ ç”¨æˆ·å¼•å¯¼ä½“ç³» (6 ç»„ä»¶)
+ĞèÇó·¢ÏÖ ¡ú Brainstorming (4ÂÖ) ¡ú ¼Ü¹¹Éè¼ÆÎÄµµ ¡ú ÊµÊ©¼Æ»® (31 tasks)
+    ¡ú Subagent Çı¶¯¿ª·¢ (5 ½×¶Î) ¡ú ×Ô²âĞŞ¸´ (12 bugs)
+    ¡ú Ç°¶Ë React ÖØ¹¹ ¡ú Anti-AI-Slop Éè¼Æ ¡ú ÓÃ»§Òıµ¼ÌåÏµ (6 ×é¼ş)
 ```
 
-## å°è£…çš„ opencode Skill
+## ·â×°µÄ opencode Skill
 
-| Skill | ç”¨é€” |
+| Skill | ÓÃÍ¾ |
 |---|---|
-| `camoufox-scraper` | åŒå¼•æ“åæ£€æµ‹æŠ“å–ï¼ˆBotasaurus + Camoufoxï¼‰| ç©¿é€ Cloudflare/DataDome |
-| `frontend-pro` | æ¶ˆé™¤ AI ç”Ÿæˆå‰ç«¯ç—•è¿¹ | è®¾è®¡è§„åˆ™ + ç»„ä»¶æ·±åº¦ + äººåŒ–æ£€æµ‹æ¸…å• |
+| `camoufox-scraper` | Ë«ÒıÇæ·´¼ì²â×¥È¡£¨Botasaurus + Camoufox£©| ´©Í¸ Cloudflare/DataDome |
+| `frontend-pro` | Ïû³ı AI Éú³ÉÇ°¶ËºÛ¼£ | Éè¼Æ¹æÔò + ×é¼şÉî¶È + ÈË»¯¼ì²âÇåµ¥ |
